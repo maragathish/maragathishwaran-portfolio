@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maragathishwaran B. — Senior Test Engineer</title>
+<meta name="description" content="Portfolio of Maragathishwaran B., Senior Test Engineer with 6+ years in manual, functional, API and AI chatbot testing for financial applications.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d1117;
+    --bg-2:#131a23;
+    --panel:#161e29;
+    --line:#243041;
+    --text:#e6edf3;
+    --muted:#8b98a9;
+    --pass:#3fdc8b;
+    --pass-dim:rgba(63,220,139,.12);
+    --warn:#f5b748;
+    --fail:#ff6b6b;
+    --accent:#7cc4ff;
+    --serif:'Fraunces', Georgia, serif;
+    --mono:'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    --sans:'Inter', system-ui, -apple-system, Segoe UI, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:48px 48px;
+    opacity:.18;
+    mask-image:radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%);
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(12px);
+    background:rgba(13,17,23,.78);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.02em}
+  .logo span{color:var(--pass)}
+  .nav-links{display:flex;gap:28px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--pass)}
+  .nav-links a::before{content:"./";opacity:.5}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:110px 0 90px;display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center}
+  .status-chip{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--mono);font-size:12.5px;
+    padding:7px 14px;border:1px solid rgba(63,220,139,.35);border-radius:100px;
+    background:var(--pass-dim);color:var(--pass);margin-bottom:28px;
+  }
+  .pulse{width:8px;height:8px;border-radius:50%;background:var(--pass);box-shadow:0 0 0 0 rgba(63,220,139,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(63,220,139,0)}100%{box-shadow:0 0 0 0 rgba(63,220,139,0)}}
+  h1{
+    font-family:var(--serif);font-weight:800;
+    font-size:clamp(42px,6.2vw,76px);line-height:1.02;letter-spacing:-.02em;
+  }
+  h1 .thin{font-weight:400;font-style:italic;color:var(--muted)}
+  .role{
+    font-family:var(--mono);font-size:16px;color:var(--accent);margin:22px 0 24px;
+    min-height:1.6em;
+  }
+  .role .caret{display:inline-block;width:9px;height:1.1em;background:var(--accent);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .lede{font-size:18px;color:var(--muted);max-width:560px}
+  .lede strong{color:var(--text);font-weight:600}
+  .cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+  .btn{
+    font-family:var(--mono);font-size:14px;font-weight:500;
+    padding:13px 22px;border-radius:8px;transition:transform .2s, background .2s, border-color .2s;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-primary{background:var(--pass);color:#06200f}
+  .btn-primary:hover{transform:translateY(-2px);background:#5ef0a2}
+  .btn-ghost{border:1px solid var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--pass);transform:translateY(-2px)}
+
+  /* terminal card */
+  .terminal{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 30px 80px -20px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.02) inset;
+    overflow:hidden;font-family:var(--mono);font-size:13px;
+    transform:rotate(1.2deg);transition:transform .4s;
+  }
+  .terminal:hover{transform:rotate(0)}
+  .term-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+  .dot{width:11px;height:11px;border-radius:50%}
+  .term-bar .title{margin-left:10px;color:var(--muted);font-size:12px}
+  .term-body{padding:20px 20px 22px;min-height:300px}
+  .term-body .ln{opacity:0;transform:translateY(4px);transition:opacity .3s, transform .3s;white-space:pre-wrap}
+  .term-body .ln.show{opacity:1;transform:none}
+  .c-mut{color:var(--muted)} .c-pass{color:var(--pass)} .c-acc{color:var(--accent)} .c-warn{color:var(--warn)}
+
+  /* ---------- METRICS ---------- */
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+  .metric{padding:28px 26px;border-right:1px solid var(--line)}
+  .metric:last-child{border-right:none}
+  .metric .num{font-family:var(--serif);font-size:44px;font-weight:600;line-height:1}
+  .metric .num em{font-style:normal;color:var(--pass)}
+  .metric .lbl{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:10px;text-transform:uppercase;letter-spacing:.08em}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:110px 0 0}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:48px}
+  .sec-head .idx{font-family:var(--mono);color:var(--pass);font-size:14px}
+  .sec-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4vw,44px);letter-spacing:-.01em}
+  .sec-head .rule{flex:1;height:1px;background:var(--line);transform:translateY(-8px)}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .about p{color:var(--muted);font-size:17px}
+  .about p + p{margin-top:16px}
+  .about blockquote{
+    font-family:var(--serif);font-size:24px;font-style:italic;line-height:1.4;
+    border-left:3px solid var(--pass);padding-left:22px;color:var(--text);
+  }
+  .checklist{list-style:none;margin-top:26px;display:grid;gap:12px}
+  .checklist li{display:flex;gap:12px;color:var(--muted);font-size:15.5px}
+  .checklist li::before{content:"✓";color:var(--pass);font-family:var(--mono);font-weight:700;flex-shrink:0}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .skill-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px;
+    transition:border-color .25s, transform .25s;
+  }
+  .skill-card:hover{border-color:rgba(63,220,139,.5);transform:translateY(-4px)}
+  .skill-card .cat{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;display:flex;justify-content:space-between}
+  .skill-card .cat .ok{color:var(--pass)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-family:var(--mono);font-size:12.5px;padding:5px 10px;border-radius:6px;background:var(--bg-2);border:1px solid var(--line);color:var(--text)}
+  .tag.lvl{border-style:dashed;color:var(--muted)}
+
+  /* projects as test suites */
+  .suite{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:22px;overflow:hidden;
+    transition:border-color .25s;
+  }
+  .suite:hover{border-color:#33445a}
+  .suite-head{
+    display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;
+    padding:26px 30px;cursor:pointer;user-select:none;
+  }
+  .suite-no{font-family:var(--mono);font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:8px 11px}
+  .suite-title{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.2}
+  .suite-sub{font-family:var(--mono);font-size:12.5px;color:var(--accent);margin-top:4px}
+  .badge{font-family:var(--mono);font-size:12px;font-weight:700;padding:6px 12px;border-radius:6px;background:var(--pass-dim);color:var(--pass);display:flex;align-items:center;gap:8px}
+  .chev{transition:transform .3s;display:inline-block}
+  .suite.open .chev{transform:rotate(90deg)}
+  .suite-body{max-height:0;overflow:hidden;transition:max-height .45s ease}
+  .suite-inner{padding:0 30px 28px 30px;border-top:1px dashed var(--line);padding-top:22px;display:grid;grid-template-columns:1fr 1.15fr;gap:36px}
+  .suite-inner p{color:var(--muted);font-size:15.5px}
+  .cases{list-style:none;font-family:var(--mono);font-size:13.5px;display:grid;gap:10px}
+  .cases li{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:10px 14px;background:var(--bg-2);border-radius:8px;border-left:2px solid var(--pass)}
+  .cases li span:first-child{color:var(--pass)}
+
+  /* experience timeline */
+  .timeline{position:relative;padding-left:34px}
+  .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--pass), var(--line))}
+  .tl-item{position:relative;margin-bottom:38px}
+  .tl-item::before{
+    content:"";position:absolute;left:-34px;top:6px;width:16px;height:16px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--pass);
+  }
+  .tl-item.current::before{background:var(--pass);box-shadow:0 0 0 6px var(--pass-dim)}
+  .tl-when{font-family:var(--mono);font-size:12.5px;color:var(--pass);text-transform:uppercase;letter-spacing:.08em}
+  .tl-role{font-family:var(--serif);font-size:24px;font-weight:600;margin-top:4px}
+  .tl-org{color:var(--muted);font-size:16px}
+  .two-col{display:grid;grid-template-columns:1.2fr 1fr;gap:56px}
+  .edu-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:16px}
+  .edu-card .deg{font-family:var(--serif);font-size:22px;font-weight:600}
+  .edu-card .sch{color:var(--muted);font-size:15px;margin-top:2px}
+  .sub-h{font-family:var(--mono);font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:24px}
+
+  /* contact */
+  .contact{
+    margin:120px 0 0;padding:70px 56px;border-radius:20px;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(63,220,139,.16), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(124,196,255,.12), transparent 45%),
+      var(--panel);
+    border:1px solid var(--line);
+    display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;
+  }
+  .contact h2{font-family:var(--serif);font-size:clamp(32px,4.4vw,52px);line-height:1.08;font-weight:600}
+  .contact h2 em{color:var(--pass);font-style:italic}
+  .contact p{color:var(--muted);margin-top:16px;font-size:17px}
+  .c-links{display:grid;gap:14px}
+  .c-link{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);
+    transition:border-color .2s, transform .2s;
+  }
+  .c-link:hover{border-color:var(--pass);transform:translateX(4px)}
+  .c-link .k{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .c-link .v{font-size:16px;font-weight:500;word-break:break-all}
+  .c-link .arr{color:var(--pass);font-family:var(--mono)}
+  .copy-btn{font-family:var(--mono);font-size:11px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:6px;padding:4px 8px;cursor:pointer}
+  .copy-btn:hover{color:var(--pass);border-color:var(--pass)}
+
+  footer{padding:50px 0 40px;text-align:center;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  footer .c-pass{font-weight:700}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* responsive */
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;padding-top:70px}
+    .terminal{transform:none}
+    .metrics{grid-template-columns:repeat(2,1fr)}
+    .metric:nth-child(2){border-right:none}
+    .metric:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .about,.two-col,.contact{grid-template-columns:1fr}
+    .skills{grid-template-columns:1fr 1fr}
+    .suite-inner{grid-template-columns:1fr}
+    .contact{padding:44px 28px}
+  }
+  @media (max-width:620px){
+    .nav-links{display:none}
+    .skills{grid-template-columns:1fr}
+    .suite-head{grid-template-columns:1fr;gap:12px}
+    .suite-no{justify-self:start}
+    .badge{justify-self:start}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal,.term-body .ln{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">maragathish<span>.test()</span></a>
+    <div class="nav-links">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#experience">experience</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="status-chip"><span class="pulse"></span>Senior Test Engineer · GlobalLogic</div>
+      <h1>Maragathishwaran&nbsp;B.<br><span class="thin">breaks things,</span> so users don't.</h1>
+      <div class="role"><span id="typed"></span><span class="caret"></span></div>
+      <p class="lede"><strong>6+ years</strong> making sure financial reporting apps, dashboards and <strong>AI chatbots</strong> return the right numbers, every time. From requirement analysis to UAT sign-off.</p>
+      <div class="cta">
+        <a href="#projects" class="btn btn-primary">▶ Run my test suite</a>
+        <a href="mailto:maragathish2181992@gmail.com" class="btn btn-ghost">✉ Get in touch</a>
+      </div>
+    </div>
+
+    <div class="terminal" aria-hidden="true">
+      <div class="term-bar">
+        <span class="dot" style="background:#ff5f57"></span>
+        <span class="dot" style="background:#febc2e"></span>
+        <span class="dot" style="background:#28c840"></span>
+        <span class="title">~/career — regression.run</span>
+      </div>
+      <div class="term-body" id="term"></div>
+    </div>
+  </header>
+
+  <!-- METRICS -->
+  <div class="metrics reveal">
+    <div class="metric"><div class="num"><span class="count" data-to="6">0</span><em>+</em></div><div class="lbl">Years testing</div></div>
+    <div class="metric"><div class="num"><span class="count" data-to="3">0</span></div><div class="lbl">Major projects</div></div>
+    <div class="metric"><div class="num"><span class="count" data-to="6">0</span></div><div class="lbl">Testing types</div></div>
+    <div class="metric"><div class="num"><em>FinTech</em></div><div class="lbl">Domain focus</div></div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head reveal"><span class="idx">01</span><h2>About</h2><span class="rule"></span></div>
+    <div class="about">
+      <div class="reveal">
+        <blockquote>To contribute to software quality through strong manual testing, financial domain expertise and continuous growth in automation and AI application testing.</blockquote>
+        <p style="margin-top:26px">I'm a Senior Test Engineer who lives where finance meets software. My day-to-day is checking that what an application shows matches what the database holds and what the business expects, down to the account code and reporting period.</p>
+      </div>
+      <div class="reveal">
+        <p>I work in Agile/Scrum teams, coordinating closely with developers and business stakeholders to turn requirements into sharp test scenarios and clear defect reports.</p>
+        <ul class="checklist">
+          <li>Requirement analysis, test scenario &amp; test case design, execution and defect reporting</li>
+          <li>Regression, integration, end-to-end testing and UAT support</li>
+          <li>Validating financial data across UI screens, Excel reference files and databases</li>
+          <li>Test, defect and user story tracking in Jira and Azure DevOps</li>
+          <li>REST API testing with Postman: GET &amp; PUT requests and response validation</li>
+          <li>Growing automation skills with Selenium WebDriver, Playwright and Core Java</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head reveal"><span class="idx">02</span><h2>Toolkit</h2><span class="rule"></span></div>
+    <div class="skills">
+      <div class="skill-card reveal">
+        <div class="cat">Testing <span class="ok">● core</span></div>
+        <div class="tags"><span class="tag">Manual</span><span class="tag">Functional</span><span class="tag">Regression</span><span class="tag">End-to-End</span><span class="tag">Database</span><span class="tag">AI Chatbot</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="cat">Automation <span class="ok">● growing</span></div>
+        <div class="tags"><span class="tag">Selenium WebDriver</span><span class="tag">Playwright</span><span class="tag lvl">basic → intermediate</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="cat">Programming <span class="ok">● growing</span></div>
+        <div class="tags"><span class="tag">Core Java</span><span class="tag lvl">basic → intermediate</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="cat">API Testing <span class="ok">● hands-on</span></div>
+        <div class="tags"><span class="tag">Postman</span><span class="tag">REST API</span><span class="tag">GET</span><span class="tag">PUT</span><span class="tag">Response validation</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="cat">Test &amp; Defect Mgmt <span class="ok">● core</span></div>
+        <div class="tags"><span class="tag">Jira</span><span class="tag">Azure DevOps</span><span class="tag">Agile / Scrum</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="cat">IDE &amp; Tools <span class="ok">● familiar</span></div>
+        <div class="tags"><span class="tag">IntelliJ IDEA</span><span class="tag">Git</span><span class="tag lvl">Maven</span><span class="tag lvl">Jenkins</span><span class="tag lvl">Cucumber</span><span class="tag lvl">TestNG</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-head reveal"><span class="idx">03</span><h2>Projects</h2><span class="rule"></span></div>
+
+    <article class="suite open reveal">
+      <div class="suite-head">
+        <span class="suite-no">#01</span>
+        <div>
+          <div class="suite-title">Satori</div>
+          <div class="suite-sub">AI Chatbot · Financial Analytics</div>
+        </div>
+        <span class="badge"><span class="chev">▸</span> 3 / 3 PASSED</span>
+      </div>
+      <div class="suite-body"><div class="suite-inner">
+        <p>An internal AI chatbot that retrieves stored financial data from natural-language questions and returns the relevant results for the requested financial period.</p>
+        <ul class="cases">
+          <li><span>✓</span><span>Validate chatbot responses for actuals, budgets, estimates and variance analysis</span></li>
+          <li><span>✓</span><span>Verify results against database records; check query context, filters and reporting periods</span></li>
+          <li><span>✓</span><span>Test response accuracy, missing-data scenarios and consistency of reporting outputs</span></li>
+        </ul>
+      </div></div>
+    </article>
+
+    <article class="suite reveal">
+      <div class="suite-head">
+        <span class="suite-no">#02</span>
+        <div>
+          <div class="suite-title">DSS Phoenix</div>
+          <div class="suite-sub">Financial Reporting · Dashboards</div>
+        </div>
+        <span class="badge"><span class="chev">▸</span> 3 / 3 PASSED</span>
+      </div>
+      <div class="suite-body"><div class="suite-inner">
+        <p>An enterprise financial reporting application replacing Excel-based processes for maintaining company, organization and account-code-level financial information.</p>
+        <ul class="cases">
+          <li><span>✓</span><span>Validate financial reports, account codes, organization hierarchies and dashboard data</span></li>
+          <li><span>✓</span><span>Compare application outputs with Excel reference files and database records</span></li>
+          <li><span>✓</span><span>Run functional &amp; regression tests, report defects, support UAT and release validation</span></li>
+        </ul>
+      </div></div>
+    </article>
+
+    <article class="suite reveal">
+      <div class="suite-head">
+        <span class="suite-no">#03</span>
+        <div>
+          <div class="suite-title">RM</div>
+          <div class="suite-sub">Transformer Asset · Cost Management · Japan</div>
+        </div>
+        <span class="badge"><span class="chev">▸</span> 3 / 3 PASSED</span>
+      </div>
+      <div class="suite-body"><div class="suite-inner">
+        <p>A Japanese project digitizing Excel-based transformer asset management, covering asset health, expected lifecycle and installation cost information.</p>
+        <ul class="cases">
+          <li><span>✓</span><span>Analyze business requirements and prepare functional test scenarios</span></li>
+          <li><span>✓</span><span>Validate transformer health, lifecycle and installation cost data against expected results</span></li>
+          <li><span>✓</span><span>Execute manual tests, document defects and verify fixes</span></li>
+        </ul>
+      </div></div>
+    </article>
+  </section>
+
+  <!-- EXPERIENCE + EDUCATION -->
+  <section id="experience">
+    <div class="sec-head reveal"><span class="idx">04</span><h2>Experience &amp; Education</h2><span class="rule"></span></div>
+    <div class="two-col">
+      <div class="reveal">
+        <div class="sub-h">// work</div>
+        <div class="timeline">
+          <div class="tl-item current">
+            <div class="tl-when">Present</div>
+            <div class="tl-role">Senior Test Engineer</div>
+            <div class="tl-org">GlobalLogic India Private Limited</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-when">Previous</div>
+            <div class="tl-role">Test Engineer</div>
+            <div class="tl-org">Apex Covantage India Private Limited</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="sub-h">// education</div>
+        <div class="edu-card">
+          <div class="deg">M.C.A.</div>
+          <div class="sch">K.S.R. College of Engineering, Thiruchengodu</div>
+        </div>
+        <div class="edu-card">
+          <div class="deg">B.C.A.</div>
+          <div class="sch">SRKV College of Arts and Science, Periyanaicken Palayam</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="contact reveal" id="contact">
+    <div>
+      <h2>Got a release that<br>needs to <em>pass</em>?</h2>
+      <p>Open to conversations about QA, financial-domain testing and AI application testing roles.</p>
+    </div>
+    <div class="c-links">
+      <a class="c-link" href="mailto:maragathish2181992@gmail.com">
+        <div><div class="k">Email</div><div class="v">maragathish2181992@gmail.com</div></div>
+        <span class="arr">→</span>
+      </a>
+      <a class="c-link" href="tel:+919840386714">
+        <div><div class="k">Mobile</div><div class="v">+91 98403 86714</div></div>
+        <span class="arr">→</span>
+      </a>
+      <div style="text-align:right"><button class="copy-btn" id="copyEmail">copy email</button></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <span class="c-pass">✓ All checks passed</span> · © <span id="yr"></span> Maragathishwaran B.
+</footer>
+
+<script>
+  // Typed role line
+  const roles = ["Manual & Functional Testing", "AI Chatbot Testing", "Financial Data Validation", "REST API Testing · Postman", "Selenium · Playwright · Java"];
+  const typedEl = document.getElementById("typed");
+  let ri = 0, ci = 0, deleting = false;
+  function typeLoop(){
+    const word = roles[ri];
+    typedEl.textContent = word.slice(0, ci);
+    if(!deleting && ci < word.length){ ci++; setTimeout(typeLoop, 55); }
+    else if(!deleting){ deleting = true; setTimeout(typeLoop, 1600); }
+    else if(ci > 0){ ci--; setTimeout(typeLoop, 28); }
+    else { deleting = false; ri = (ri + 1) % roles.length; setTimeout(typeLoop, 300); }
+  }
+  typeLoop();
+
+  // Terminal "test run"
+  const lines = [
+    ['<span class="c-mut">$</span> <span class="c-acc">npx</span> run career.spec --verbose', 0],
+    ['', 0],
+    ['<span class="c-mut">Suite:</span> Maragathishwaran B.', 0],
+    ['  <span class="c-pass">✓</span> has 6+ years of QA experience', 1],
+    ['  <span class="c-pass">✓</span> validates financial data vs DB &amp; Excel', 1],
+    ['  <span class="c-pass">✓</span> tests AI chatbot responses', 1],
+    ['  <span class="c-pass">✓</span> writes clear, reproducible defects', 1],
+    ['  <span class="c-pass">✓</span> runs REST API checks in Postman', 1],
+    ['  <span class="c-pass">✓</span> collaborates in Agile/Scrum teams', 1],
+    ['  <span class="c-warn">◐</span> automation: Selenium / Playwright <span class="c-mut">(leveling up)</span>', 1],
+    ['', 0],
+    ['<span class="c-pass">Tests: 6 passed</span>, <span class="c-warn">1 in progress</span>, 0 failed', 0],
+    ['<span class="c-mut">Status:</span> <span class="c-pass">READY FOR RELEASE 🚀</span>', 0]
+  ];
+  const term = document.getElementById("term");
+  lines.forEach(([html]) => {
+    const d = document.createElement("div");
+    d.className = "ln"; d.innerHTML = html || "&nbsp;";
+    term.appendChild(d);
+  });
+  const lnEls = term.querySelectorAll(".ln");
+  lnEls.forEach((el, i) => setTimeout(() => el.classList.add("show"), 400 + i * 220));
+
+  // Collapsible project suites
+  document.querySelectorAll(".suite").forEach(s => {
+    const body = s.querySelector(".suite-body");
+    const set = () => body.style.maxHeight = s.classList.contains("open") ? body.scrollHeight + "px" : "0px";
+    set();
+    s.querySelector(".suite-head").addEventListener("click", () => { s.classList.toggle("open"); set(); });
+    window.addEventListener("resize", set);
+  });
+
+  // Reveal on scroll + counters
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(!e.isIntersecting) return;
+      e.target.classList.add("in");
+      e.target.querySelectorAll(".count").forEach(c => {
+        const to = +c.dataset.to; let n = 0;
+        const step = () => { n++; c.textContent = n; if(n < to) setTimeout(step, 120); };
+        step();
+      });
+      io.unobserve(e.target);
+    });
+  }, {threshold:.15});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  // Copy email
+  document.getElementById("copyEmail").addEventListener("click", e => {
+    const btn = e.currentTarget;
+    const done = () => { btn.textContent = "copied ✓"; setTimeout(() => btn.textContent = "copy email", 1600); };
+    try { navigator.clipboard.writeText("maragathish2181992@gmail.com").then(done, done); } catch(_) { done(); }
+  });
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
